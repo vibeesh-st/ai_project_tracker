@@ -1,0 +1,42 @@
+{
+  "id": "09b61dac-9da7-4149-bdc2-38ded93e12e8",
+  "filename": "meet_video.mp4",
+  "transcription": " Good morning, it's 10 a.m. Let's begin. From the warehouse, 92 percentage of shipments are way processed on time. 4 where delayed due to late supplier arrival. Please ensure that improves this week. On deliveries, 48 out of 52 were completed. 4 are still bending due to 1 vehicle breakdown. Expected completion is by 1 a.m. Day 3 p.m. How are you all guys doing? Is that anything you want to say people? From clients, 2 requests received timelines which are informed. We also received 1 complaint about tracking the days. Get that fixed quickly people. So, there were action items could be clear for bending deliveries and improve tracking and avoid supplier delays. So, next check is Friday at 4 p.m. Thank you for joining.",
+  "summary": {
+    "meeting_overview": "Discussing shipment and delivery updates",
+    "key_discussion_points": [
+      "92% of shipments processed on time",
+      "4 shipments delayed due to late supplier arrival",
+      "48 out of 52 deliveries completed",
+      "4 deliveries pending due to vehicle breakdown",
+      "2 client requests received",
+      "1 client complaint about tracking"
+    ],
+    "decisions_made": [],
+    "action_items": [
+      {
+        "task": "Improve supplier arrival times",
+        "owner": null,
+        "deadline": "this week"
+      },
+      {
+        "task": "Fix tracking issue",
+        "owner": null,
+        "deadline": "quickly"
+      },
+      {
+        "task": "Complete pending deliveries",
+        "owner": null,
+        "deadline": "by 3 p.m. Day 3"
+      }
+    ],
+    "blockers_risks": [
+      "late supplier arrival",
+      "vehicle breakdown"
+    ],
+    "next_steps": [
+      "Next check on Friday at 4 p.m."
+    ]
+  },
+  "created_at": "2026-06-02 15:56:19"
+}

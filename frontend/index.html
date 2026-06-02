@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meeting Intelligence</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-frame">
+    <header class="topbar">
+      <div class="brand-inline">
+        <div class="brand-mark">MI</div>
+        <div>
+          <p class="eyebrow">Meeting Intelligence</p>
+          <h1>Project dashboard</h1>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <button id="openCreateProjectBtn" class="button button-primary">Create New Project</button>
+      </div>
+    </header>
+
+    <main class="main-columns">
+      <section class="dashboard-view">
+        <div class="section-heading">
+          <div>
+            <h2>Projects</h2>
+            <p>Manage your meeting-enabled projects and review progress for every team.</p>
+          </div>
+          <div class="search-wrap">
+            <input id="projectSearch" type="search" placeholder="Search projects..." />
+          </div>
+        </div>
+
+        <div id="projectsGrid" class="projects-grid"></div>
+      </section>
+
+      <section class="project-view hidden">
+        <div class="project-header">
+          <div>
+            <button id="backToDashboardBtn" class="button button-ghost">Back to dashboard</button>
+            <h2 id="projectTitle">Project name</h2>
+            <p id="projectDescription" class="project-description">Project description will appear here.</p>
+          </div>
+          <div class="project-actions">
+            <span class="project-meta">Last updated <strong id="projectUpdated">—</strong></span>
+            <button id="openUploadMeetingBtn" class="button button-primary">Upload New Meeting</button>
+          </div>
+        </div>
+
+        <section class="summary-cards">
+          <article class="summary-card">
+            <span class="summary-label">Overall status</span>
+            <strong id="summaryStatus">—</strong>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Open action items</span>
+            <strong id="summaryActions">—</strong>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Current blockers</span>
+            <strong id="summaryBlockers">—</strong>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Key decisions</span>
+            <strong id="summaryDecisions">—</strong>
+          </article>
+        </section>
+
+        <section class="project-progress card-panel">
+          <div class="panel-heading">
+            <h3>Progress overview</h3>
+            <span id="projectMeetingCount">0 meetings</span>
+          </div>
+          <div class="progress-summary" id="projectProgressText">Loading project intelligence...</div>
+        </section>
+
+        <section class="meeting-history card-panel">
+          <div class="panel-heading">
+            <h3>Meeting history</h3>
+            <p>Review meeting summaries and open analysis pages.</p>
+          </div>
+          <div id="meetingHistory" class="meeting-list"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop"></div>
+
+  <div class="modal hidden" id="createProjectModal">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3>Create new project</h3>
+        <button id="closeCreateModal" class="button button-ghost">Cancel</button>
+      </div>
+      <form id="createProjectForm" class="modal-form">
+        <label for="createProjectName">Project name</label>
+        <input id="createProjectName" name="project_name" type="text" placeholder="Revenue growth initiative" required />
+        <label for="createProjectDescription">Project description</label>
+        <textarea id="createProjectDescription" name="description" placeholder="Brief summary of the project" rows="4"></textarea>
+        <div class="modal-actions">
+          <button type="button" id="cancelCreateProject" class="button button-secondary">Cancel</button>
+          <button type="submit" class="button button-primary">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="uploadMeetingModal">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3>Upload new meeting</h3>
+        <button id="closeUploadModal" class="button button-ghost">Cancel</button>
+      </div>
+      <form id="uploadMeetingForm" class="modal-form">
+        <label for="meetingName">Meeting name</label>
+        <input id="meetingName" name="meeting_name" type="text" placeholder="Sprint planning" required />
+        <label for="meetingFile">Audio file</label>
+        <input id="meetingFile" name="file" type="file" accept="audio/*,video/*" required />
+        <div class="modal-footer-row">
+          <p id="uploadStatus" class="status-text"></p>
+          <div class="modal-actions">
+            <button type="button" id="cancelUploadMeeting" class="button button-secondary">Cancel</button>
+            <button type="submit" class="button button-primary">Upload</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="analysisModal">
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-header">
+        <h3>Meeting analysis</h3>
+        <button id="closeAnalysisModal" class="button button-ghost">Close</button>
+      </div>
+      <div class="analysis-grid">
+        <div class="analysis-block">
+          <span class="summary-label">Overview</span>
+          <p id="analysisOverview">Loading...</p>
+        </div>
+        <div class="analysis-block">
+          <span class="summary-label">Discussion points</span>
+          <ul id="analysisPoints" class="analysis-list"></ul>
+        </div>
+        <div class="analysis-block">
+          <span class="summary-label">Action items</span>
+          <ul id="analysisActions" class="analysis-list"></ul>
+        </div>
+        <div class="analysis-block">
+          <span class="summary-label">Blockers</span>
+          <ul id="analysisBlockers" class="analysis-list"></ul>
+        </div>
+        <div class="analysis-block">
+          <span class="summary-label">Decisions</span>
+          <ul id="analysisDecisions" class="analysis-list"></ul>
+        </div>
+        <div class="analysis-block">
+          <span class="summary-label">Participants</span>
+          <p id="analysisParticipants">Not available</p>
+        </div>
+        <div class="analysis-block analysis-transcript">
+          <span class="summary-label">Transcript</span>
+          <pre id="analysisTranscript"></pre>
+        </div>
+      </div>
+      <div class="modal-actions modal-actions-end">
+        <button id="saveMeetingBtn" class="button button-primary">Save meeting</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

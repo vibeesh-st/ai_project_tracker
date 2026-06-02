@@ -1,0 +1,19 @@
+
+{
+  "project_id": "55308b50-f742-42eb-95f2-48c8219c48ea",
+  "project_name": "recipe web",
+  "client_name": "vibeesh",
+  "start_date": "12-03-2023",
+  "expected_end_date": "12-05-2023",
+  "project_owner": "vikas",
+  "team_members": [
+    "vibeesh, vikas,vinoth"
+  ],
+  "status": "in progress",
+  "created_at": "2026-06-02T09:14:41.332326+00:00",
+  "updated_at": "2026-06-02T09:14:41.332347+00:00",
+  "stats": {
+    "total_meetings": 0,
+    "last_meeting_at": null
+  }
+}
